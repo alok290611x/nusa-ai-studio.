@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101321">
+<title>NUSA AI STUDIO</title>
+<style>
+:root{--bg:#0d1020;--panel:#171b2d;--panel2:#20263b;--line:#303852;--txt:#f4f6ff;--muted:#aab2ca;--a:#8b7cff;--b:#28d7bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#25214a 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:900;color:#101321}.brand h1{font-size:18px;margin:0;letter-spacing:.5px}.brand small{color:var(--muted)}.pill{border:1px solid #48516d;color:#cbd2eb;border-radius:99px;padding:7px 11px;font-size:12px}
+.hero{padding:24px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#222344,#172c39);margin-bottom:18px}.hero h2{font-size:26px;line-height:1.15;margin:0 0 8px}.hero p{color:#c2c9df;margin:0;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:rgba(23,27,45,.94);border:1px solid var(--line);border-radius:18px;padding:18px}.card h3{margin:0 0 14px;font-size:16px}.full{grid-column:1/-1}label{display:block;color:#cbd2e5;font-size:13px;margin:12px 0 7px}input,textarea,select{width:100%;border:1px solid #39435f;background:#0f1425;color:var(--txt);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:115px;resize:vertical}input[type=file]{padding:10px}input:focus,textarea:focus,select:focus{border-color:var(--a)}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--a),#5b9dff);color:white}.secondary{background:#2a3149;color:#e8ebfa;border:1px solid #424d6c}.btn:disabled{opacity:.5;cursor:not-allowed}.hint{color:var(--muted);font-size:12px;line-height:1.5}.status{margin-top:12px;padding:12px;border:1px dashed #46516f;border-radius:12px;color:#c8d0e8;font-size:13px}.feature{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:#d7dcf0}.dot{width:9px;height:9px;border-radius:50%;background:var(--b);margin-top:6px;flex:none}.footer{color:#8f98b5;font-size:12px;text-align:center;margin-top:20px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero h2{font-size:23px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">N</div><div><h1>NUSA AI STUDIO</h1><small>Studio animasi & video AI</small></div></div><span class="pill">PROTOTIPE AWAL</span></header>
+<section class="hero"><h2>Ubah ide dan VO menjadi video.</h2><p>Tulis tema, buat naskah bersama AI, masukkan VO MP3, lalu siapkan adegan animasi. Semua kontrol utama dirancang untuk HP.</p></section>
+<div class="grid">
+<section class="card">
+<h3>01 · Ide video</h3>
+<label for="topic">Tema atau ide cerita</label>
+<textarea id="topic" placeholder="Contoh: Kisah misteri kapal yang hilang di lautan Sumbawa..."></textarea>
+<div class="row">
+<div><label for="style">Gaya visual</label><select id="style"><option>Animasi kartun 3D sinematik</option><option>3D realistis</option><option>Anime sinematik</option><option>Dokumenter sinematik</option></select></div>
+<div><label for="ratio">Format video</label><select id="ratio"><option>Vertikal 9:16</option><option>Horizontal 16:9</option><option>Persegi 1:1</option></select></div>
+</div>
+<label for="duration">Durasi target</label><select id="duration"><option>30–60 detik</option><option>1–3 menit</option><option>3–5 menit</option><option>5–10 menit</option></select>
+<button class="btn primary" style="width:100%;margin-top:14px" id="scriptBtn">Buat konsep & naskah VO</button>
+<div class="hint" style="margin-top:9px">Naskah akan dibuat setelah layanan AI NusaGate dihubungkan.</div>
+</section>
+<section class="card">
+<h3>02 · Naskah narator</h3>
+<label for="script">Naskah VO (bisa kamu edit)</label>
+<textarea id="script" placeholder="Naskah yang dibuat AI akan muncul di sini. Kamu juga bisa menulis atau mengubahnya sendiri."></textarea>
+<div class="row">
+<button class="btn secondary" id="copyBtn">Salin naskah</button>
+<button class="btn secondary" id="clearBtn">Kosongkan</button>
+</div>
+<div class="status" id="scriptStatus">Belum ada naskah. Isi tema terlebih dahulu.</div>
+</section>
+<section class="card">
+<h3>03 · Suara VO</h3>
+<label for="voice">Unggah file suara MP3/WAV</label>
+<input id="voice" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav">
+<div class="hint" style="margin-top:8px">VO milikmu akan dipakai sebagai narasi video. File dipilih dari perangkat dan belum diunggah ke server pada prototipe ini.</div>
+<div id="audioWrap" style="display:none;margin-top:12px"><audio id="audio" controls style="width:100%"></audio><div class="hint" id="audioName"></div></div>
+</section>
+<section class="card">
+<h3>04 · Rencana adegan</h3>
+<div class="feature"><span class="dot"></span><span>AI membagi naskah menjadi beberapa adegan.</span></div>
+<div class="feature"><span class="dot"></span><span>Visual karakter, lokasi, dan gerakan disesuaikan dengan cerita.</span></div>
+<div class="feature"><span class="dot"></span><span>Subtitle diselaraskan dengan VO.</span></div>
+<div class="feature"><span class="dot"></span><span>Musik latar dan efek suara ditambahkan.</span></div>
+<div class="status">Generator video belum tersambung. Diperlukan layanan video yang memiliki API untuk menghasilkan klip.</div>
+</section>
+<section class="card full">
+<h3>05 · Buat video</h3>
+<div class="row">
+<div><label for="quality">Kualitas target</label><select id="quality"><option>HD 720p</option><option>Full HD 1080p</option></select></div>
+<div><label for="captions">Subtitle</label><select id="captions"><option>Otomatis — Bahasa Indonesia</option><option>Tanpa subtitle</option></select></div>
+</div>
+<button class="btn primary" id="renderBtn" style="width:100%;margin-top:14px" disabled>Buat video MP4</button>
+<div class="status" id="renderStatus">Status: menunggu koneksi backend NusaGate dan mesin video.</div>
+</section>
+</div>
+<p class="footer">NUSA AI STUDIO · Prototipe antarmuka. API key tidak diminta atau disimpan di halaman ini.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('scriptBtn').onclick=()=>{$('scriptStatus').textContent=$('topic').value.trim()?'Tema tersimpan di formulir. Koneksi AI belum aktif; naskah belum dibuat.':'Silakan tulis tema video terlebih dahulu.';};
+$('copyBtn').onclick=async()=>{if(!$('script').value.trim()){$('scriptStatus').textContent='Belum ada naskah untuk disalin.';return}try{await navigator.clipboard.writeText($('script').value);$('scriptStatus').textContent='Naskah disalin.'}catch(e){$('script').select();$('scriptStatus').textContent='Pilih lalu salin naskah.'}};
+$('clearBtn').onclick=()=>{$('script').value='';$('scriptStatus').textContent='Kolom naskah dikosongkan.'};
+$('voice').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('audio').src=u;$('audioName').textContent=f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';$('audioWrap').style.display='block'};
+$('renderBtn').onclick=()=>{$('renderStatus').textContent='Fitur render belum aktif. Hubungkan backend dan penyedia video terlebih dahulu.'};
+</script>
+</body></html>
