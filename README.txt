@@ -1,15 +1,17 @@
-NUSA AI STUDIO — prototipe antarmuka awal
+NUSA AI STUDIO — integrasi AI naskah
+Isi paket: index.html (frontend baru), api/generate.js (backend Vercel), README.txt.
 
-Isi:
-- index.html: antarmuka web responsif untuk HP.
-- Form tema, gaya visual, durasi, naskah VO, unggah MP3/WAV, dan rencana render.
+PASANG:
+1) GitHub repo nusa-ai-studio > buka index.html > ikon pensil > ganti seluruh isi dengan index.html dari paket ini > Commit changes.
+2) Repo > Add file > Create new file > nama: api/generate.js > tempel isi file api/generate.js dari paket ini > Commit changes.
+3) Vercel > Project nusa-ai-studio > Settings > Environment Variables:
+   Name: NUSAGATE_API_KEY
+   Value: API key NusaGate kamu (jangan pernah kirim ke chat atau commit ke GitHub)
+   Environment: Production (boleh tambahkan Preview)
+   Save.
+4) Setelah commit, tunggu Vercel deploy otomatis. Jika tidak, Deployments > Redeploy.
+5) Buka website dan uji tombol Buat konsep & naskah VO.
 
-PENTING:
-Ini baru prototipe tampilan yang bisa dibuka di browser. Tombol pembuatan naskah dan video belum terhubung ke layanan AI.
-Jangan masukkan API key NusaGate ke index.html atau ke browser. Integrasi harus memakai backend/server agar kunci API tidak terlihat oleh pengguna lain.
-
-Tahap integrasi berikutnya:
-1. Backend aman untuk memanggil NusaGate.
-2. Endpoint untuk membuat naskah dan storyboard.
-3. Penyedia video generatif dengan API yang mendukung pembuatan klip.
-4. Penyatuan klip + VO MP3 + subtitle + musik menjadi MP4.
+Backend memakai endpoint resmi https://api.nusagate.com/v1/chat/completions dan model gpt-6.2-sol.
+Tahap ini hanya mengaktifkan naskah/storyboard. Belum menghasilkan video MP4.
+Situs publik memiliki endpoint AI yang dapat dipakai pengunjung; sebelum membagikan URL, tambahkan proteksi akses/rate limit agar saldo API tidak disalahgunakan.
